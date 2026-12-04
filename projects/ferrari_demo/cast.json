@@ -1,0 +1,122 @@
+{
+ "seed": 15000,
+ "palette": "candy",
+ "characters": {
+  "schemer": {
+   "role": "schemer",
+   "R": 0.2,
+   "outfit": "suit",
+   "shirt": 1910331,
+   "shirt2": 16052714,
+   "pants": 1581104,
+   "bow": 14169131,
+   "hair": "#1c1c24",
+   "hair2": "#3a3a48",
+   "style": "side",
+   "build": "average",
+   "acc": [
+    "shadesUp"
+   ],
+   "girth": 1.0,
+   "legs": 1.0
+  },
+  "agent": {
+   "role": "agent",
+   "R": 0.206,
+   "outfit": "vest",
+   "shirt": 2898766,
+   "shirt2": 16052714,
+   "pants": 1975084,
+   "bow": 10234667,
+   "hair": "#6b3a1a",
+   "hair2": "#8a5226",
+   "style": "buzz",
+   "build": "tall",
+   "acc": [
+    "glasses"
+   ],
+   "girth": 1.029,
+   "legs": 0.973,
+   "glasses": true
+  },
+  "officer": {
+   "role": "officer",
+   "R": 0.214,
+   "outfit": "uniform",
+   "shirt": 2305339,
+   "hair": "#4a3220",
+   "hair2": "#6b4a30",
+   "style": "bald",
+   "build": "stout",
+   "acc": [
+    "ranger"
+   ],
+   "girth": 1.02,
+   "legs": 0.99
+  },
+  "buddy": {
+   "role": "buddy",
+   "R": 0.204,
+   "outfit": "cardigan",
+   "shirt": 4942472,
+   "shirt2": 16052714,
+   "hair": "#d9722b",
+   "hair2": "#f09a52",
+   "style": "mess",
+   "build": "big",
+   "acc": [
+    "mustache"
+   ],
+   "girth": 1.04,
+   "legs": 0.978
+  }
+ },
+ "cars": {
+  "schemer": {
+   "role": "schemer",
+   "type": "sports",
+   "color": 14162724,
+   "skin": {},
+   "interior": "modern",
+   "traffic": false,
+   "plate": "RICH 15",
+   "shape": {
+    "jitter": 0.15,
+    "jitter2": -0.25
+   }
+  },
+  "traffic": {
+   "role": "traffic",
+   "type": "sedan",
+   "color": 9410470,
+   "skin": {},
+   "interior": false,
+   "traffic": true,
+   "plate": "NY 402",
+   "shape": {
+    "jitter": -0.271,
+    "jitter2": -0.065
+   }
+  }
+ },
+ "signatures": [
+  "schemer|side|navy",
+  "agent|buzz|blue",
+  "officer|bald|black",
+  "buddy|mess|teal",
+  "schemer|sports|red",
+  "traffic|sedan|grey"
+ ],
+ "request": {
+  "chars": [
+   "schemer",
+   "agent",
+   "officer",
+   "buddy"
+  ],
+  "cars": [
+   "schemer",
+   "traffic"
+  ]
+ }
+}

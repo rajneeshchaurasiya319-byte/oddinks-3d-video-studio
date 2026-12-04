@@ -4,6 +4,7 @@ node_modules
 **/check/
 *.mp4
 *.wav
+!projects/*/audio/vo.wav
 __pycache__/
 .DS_Store
 kit/.venv/

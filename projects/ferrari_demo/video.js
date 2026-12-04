@@ -98,8 +98,8 @@ const CAM_B4 = track([
 
 // Shot 6 (S[6]=22.56 -> S[7]=29.08): Two weeks later — pays $5,000 + $15 interest
 const CAM_B6 = track([
-  [22.50, -0.10, 1.28, 1.95, -0.05, 0.94, -1.75, 0, 50],
-  [29.15, -0.08, 1.20, 1.10, -0.05, 0.90, -1.75, 0, 44],
+  [22.50, -0.08, 1.28, 2.05, -0.02, 0.94, -1.75, 0, 50],
+  [29.15, -0.05, 1.22, 1.35, -0.02, 0.90, -1.75, 0, 45],
 ]);
 
 // Shot 7 (S[7]=29.08 -> S[10]=36.63): Confused banker stops him & asks why
@@ -200,8 +200,8 @@ const billVault = addPerson(vaultStage.scene, { ...CAST.characters.schemer, acc:
 vault.items.vipSign.userData.text.key = (t) => t >= 39.2;
 
 const CAM_V1 = track([
-  [18.0, 0.30, 1.45, 2.55, 0.15, 1.02, -2.5, 0, 50],
-  [22.6, 0.25, 1.38, 1.70, 0.15, 1.05, -2.2, 0, 45],
+  [18.0, 0.25, 1.45, 2.75, 0.22, 1.02, -2.5, 0, 50],
+  [22.6, 0.22, 1.38, 1.95, 0.22, 1.05, -2.2, 0, 46],
 ]);
 
 const CAM_V2 = track([
@@ -231,7 +231,7 @@ function updateVault(t) {
     vault.items.vaultDoor.rotation.y = lerp(1.45, 0.0, closeU);
     vault.items.wheel.rotation.z = closeU * Math.PI * 2.5;
 
-    place(guard, 0.88, -0.45, -Math.PI / 2 - 0.35);
+    place(guard, 0.62, -0.78, -Math.PI / 2 - 0.35);
     guard.pose(stand(guard, { x: 0, z: 0, arms: 'cross', face: V3(1, 0, 0.2), expr: exprAt([[S[5], 'stern']], t) }), vaultStage.camera);
   } else {
     // Payoff reveal: door already swinging wide open (1.05 -> 1.65 rad) showing Ferrari + $15 VIP PARKING!

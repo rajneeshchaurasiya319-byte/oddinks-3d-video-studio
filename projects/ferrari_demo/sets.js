@@ -150,8 +150,8 @@ export function bankLobbySet(scene, o = {}) {
   const days = counter('DAYS LATER', 14, { w: 0.28, h: 0.34, color: 0xf4c842 });
   days.position.set(-0.92, ctr.top, -1.75 - 0.02); days.visible = false; G.add(days); items.days = days;
 
-  const feeTag = sign(['$15 INTEREST'], { post: false, w: 0.62, h: 0.24, bg: '#f4c842', fg: '#132a4a' });
-  feeTag.position.set(0.36, ctr.top + 0.24, -1.68); feeTag.visible = false; G.add(feeTag); items.feeTag = feeTag;
+  const feeTag = sign(['$15 INTEREST'], { post: false, w: 0.52, h: 0.22, bg: '#f4c842', fg: '#132a4a' });
+  feeTag.position.set(0.14, ctr.top + 0.24, -1.66); feeTag.visible = false; G.add(feeTag); items.feeTag = feeTag;
 
   items.chairs = [0xd9483b, 0x132a4a].map((c, i) => {
     const ch = chair({ color: c }); ch.position.set(i === 0 ? -2.25 : 2.25, 0, -1.2); ch.rotation.y = i === 0 ? 0.35 : -0.35; G.add(ch); return ch;

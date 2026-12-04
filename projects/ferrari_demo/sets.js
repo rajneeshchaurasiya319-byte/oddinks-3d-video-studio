@@ -90,8 +90,8 @@ export function bankLobbySet(scene, o = {}) {
   }
 
   // Bank header sign + 4 framed portraits + wall clock + loan poster + vault arrow sign
-  const title = sign(o.title ?? 'NEW YORK BANK', { post: false, w: 2.5, h: 0.42, bg: '#132a4a', fg: '#f4c842' });
-  title.position.set(0, 2.72, -d + 0.03); G.add(title); items.title = title;
+  const title = sign(o.title ?? 'NEW YORK BANK', { post: false, w: 2.0, h: 0.34, bg: '#132a4a', fg: '#f4c842' });
+  title.position.set(0, 2.52, -d + 0.03); G.add(title); items.title = title;
 
   items.frames = [];
   for (const [i, x] of [-2.45, -1.65, 1.65, 2.45].entries()) {
@@ -151,7 +151,7 @@ export function bankLobbySet(scene, o = {}) {
   days.position.set(-0.92, ctr.top, -1.75 - 0.02); days.visible = false; G.add(days); items.days = days;
 
   const feeTag = sign(['$15 INTEREST'], { post: false, w: 0.62, h: 0.24, bg: '#f4c842', fg: '#132a4a' });
-  feeTag.position.set(0.05, ctr.top + 0.22, -1.75 + 0.02); feeTag.visible = false; G.add(feeTag); items.feeTag = feeTag;
+  feeTag.position.set(0.36, ctr.top + 0.24, -1.68); feeTag.visible = false; G.add(feeTag); items.feeTag = feeTag;
 
   items.chairs = [0xd9483b, 0x132a4a].map((c, i) => {
     const ch = chair({ color: c }); ch.position.set(i === 0 ? -2.25 : 2.25, 0, -1.2); ch.rotation.y = i === 0 ? 0.35 : -0.35; G.add(ch); return ch;
@@ -275,8 +275,8 @@ export function bankExteriorSet(scene) {
   doorGlass.position.set(0, 1.45, bz + 2.45); G.add(doorGlass);
   G.add(box(2.5, 0.16, 0.2, brass, 0, 2.8, bz + 2.48));
 
-  const bankSign = sign('NEW YORK BANK', { post: false, w: 3.8, h: 0.65, bg: '#132a4a', fg: '#f4c842' });
-  bankSign.position.set(0, 3.5, bz + 2.52); G.add(bankSign);
+  const bankSign = sign('NEW YORK BANK', { post: false, w: 2.8, h: 0.52, bg: '#132a4a', fg: '#f4c842' });
+  bankSign.position.set(0, 3.35, bz + 2.52); G.add(bankSign);
 
   // Flanking city buildings so frame edges feel like Manhattan
   for (const [bx, bw, bh, col] of [[-9.5, 7.2, 10.5, 0x8a7968], [9.5, 7.2, 11.5, 0x6b7c8c], [-18, 8.5, 13, 0x7a828c], [18, 8.5, 12.5, 0x94806e]]) {

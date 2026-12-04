@@ -1,5 +1,5 @@
 // Main 3D Video Studio edit: "The $15 Ferrari Parking Loophole" (~43.84 s)
-import { THREE, V3, clamp, lerp, ease, DEG, track, aim, run } from 'engine/core.js';
+import { THREE, V3, clamp, lerp, ease, track, aim, run } from 'engine/core.js';
 import { makeStage } from 'engine/stage.js';
 import { blobShadow } from 'engine/materials.js';
 import { buildCar, rollWheels, brakeLights } from 'engine/cars.js';
@@ -29,7 +29,7 @@ const burstFX = paperBurst({ origin: [0, -0.65], n: 600 });
 const extStage = makeStage({ mood: withLook('day', 'outdoor') });
 bankExteriorSet(extStage.scene);
 const ferrariExt = buildCar(CAST.cars.schemer);
-ferrariExt.position.set(-0.35, 0, -5.55); ferrariExt.add(blobShadow(5.4, 2.7));
+ferrariExt.position.set(-0.25, 0, -5.55); ferrariExt.add(blobShadow(5.4, 2.7));
 extStage.scene.add(ferrariExt);
 const trafficCar = buildCar(CAST.cars.traffic);
 trafficCar.add(blobShadow(5.0, 2.5)); extStage.scene.add(trafficCar);
@@ -37,8 +37,8 @@ const billExt = addPerson(extStage.scene, CAST.characters.schemer);
 
 // Push smoothly from the red Ferrari toward New York Bank entrance
 const CAM_EXT = track([
-  [0.00, 2.40, 1.38, -0.20, -0.15, 1.05, -7.80, 0, 48],
-  [2.50, 1.20, 1.48, -3.60, 0.05, 1.25, -9.50, 0, 44],
+  [0.00, 3.10, 1.48, 0.80, -0.05, 1.25, -7.80, 0, 50],
+  [2.50, 1.45, 1.52, -3.40, 0.05, 1.35, -9.50, 0, 45],
 ]);
 
 function updateExt(t) {
@@ -46,12 +46,10 @@ function updateExt(t) {
   aim(extStage.camera, k, V3(0, 0, 0));
   extStage.frame(); extStage.follow(0, 0, -6);
 
-  // Passing background traffic on far lane
   const tx = -18 + t * 14;
   trafficCar.position.set(tx, 0, 1.85); rollWheels(trafficCar, tx);
   brakeLights(ferrariExt, t < 0.7);
 
-  // Billionaire walks up the bank steps toward the entrance
   const walkU = clamp(t / 2.45);
   const bx = lerp(0.65, 0.02, walkU), bz = lerp(-7.8, -9.8, walkU);
   place(billExt, bx, bz, -Math.PI * 0.65, lerp(0.12, 0.22, walkU));
@@ -70,52 +68,51 @@ const banker = addPerson(bankStage.scene, CAST.characters.agent);
 const buddy = addPerson(bankStage.scene, CAST.characters.buddy);
 const billCool = addPerson(bankStage.scene, { ...CAST.characters.schemer, acc: ['sunglasses'] });
 
-// Register key gag props with readable key window during their active shots
 bank.items.feeTag.userData.text.key = (t) => t >= S[6] && t < S[7];
 
-// Shot 1B (2.45 -> S[1]=6.43): Billionaire walks to counter asking for $5,000
+// Shot 1B (2.45 -> S[1]=6.43): Billionaire at counter asking for $5,000
 const CAM_B1 = track([
-  [2.45, -0.15, 1.24, 1.50, -0.05, 0.96, -1.75, 0, 48],
-  [6.45, -0.12, 1.18, 0.75, -0.05, 0.94, -1.75, 0, 42],
+  [2.45, -0.10, 1.28, 1.95, -0.05, 0.98, -1.75, 0, 49],
+  [6.45, -0.08, 1.22, 1.15, -0.05, 0.96, -1.75, 0, 44],
 ]);
 
 // Shot 2 (S[1]=6.43 -> S[2]=8.34): Banker says they need collateral
 const CAM_B2 = track([
-  [6.40, 0.20, 1.12, -0.35, 0.28, 1.00, -2.25, 0, 38],
-  [8.40, 0.24, 1.10, -0.75, 0.28, 1.00, -2.25, 0, 33],
+  [6.40, 0.22, 1.14, 0.35, 0.28, 1.00, -2.25, 0, 40],
+  [8.40, 0.25, 1.12, -0.25, 0.28, 1.00, -2.25, 0, 36],
 ]);
 
 // Shot 3 (S[2]=8.34 -> S[3]=13.64): Billionaire slams Ferrari keys onto desk!
 const slamT = WT('slams', S[2]);
 const CAM_B3 = track([
-  [8.30, -0.25, 1.20, 1.30, -0.05, 0.88, -1.75, 0, 47],
-  [10.20, -0.18, 1.14, 0.70, -0.05, 0.82, -1.75, 0, 42],
-  [13.70, -0.12, 1.10, 0.30, -0.05, 0.82, -1.75, 0, 38],
+  [8.30, -0.15, 1.26, 2.05, -0.05, 0.95, -1.75, 0, 50],
+  [10.80, -0.12, 1.20, 1.50, -0.05, 0.92, -1.75, 0, 47],
+  [13.70, -0.10, 1.16, 1.05, -0.05, 0.90, -1.75, 0, 44],
 ]);
 
-// Shot 4 (S[3]=13.64 -> S[5]=18.12): Bankers laugh, billionaire deadpan
+// Shot 4 (S[3]=13.64 -> S[5]=18.12): Bankers laugh
 const CAM_B4 = track([
-  [13.60, 0.35, 1.18, 0.55, 0.45, 0.98, -2.25, 0, 44],
-  [18.20, 0.40, 1.15, -0.15, 0.48, 0.98, -2.25, 0, 39],
+  [13.60, 0.35, 1.22, 1.15, 0.45, 0.98, -2.25, 0, 46],
+  [18.20, 0.42, 1.18, 0.35, 0.48, 0.98, -2.25, 0, 42],
 ]);
 
 // Shot 6 (S[6]=22.56 -> S[7]=29.08): Two weeks later — pays $5,000 + $15 interest
 const CAM_B6 = track([
-  [22.50, -0.15, 1.24, 1.45, -0.05, 0.88, -1.75, 0, 48],
-  [29.15, -0.10, 1.16, 0.65, -0.05, 0.84, -1.75, 0, 42],
+  [22.50, -0.10, 1.28, 1.95, -0.05, 0.94, -1.75, 0, 50],
+  [29.15, -0.08, 1.20, 1.10, -0.05, 0.90, -1.75, 0, 44],
 ]);
 
-// Shot 7 (S[7]=29.08 -> S[9]=36.29): Confused banker stops him
+// Shot 7 (S[7]=29.08 -> S[10]=36.63): Confused banker stops him & asks why
 const CAM_B7 = track([
-  [29.05, 0.20, 1.12, -0.35, 0.28, 1.00, -2.25, 0, 38],
-  [33.80, 0.24, 1.10, -0.70, 0.28, 1.00, -2.25, 2.5, 34],
-  [36.35, 0.26, 1.10, -0.95, 0.28, 1.00, -2.25, 4.0, 31],
+  [29.05, 0.22, 1.14, 0.35, 0.28, 1.00, -2.25, 0, 40],
+  [33.00, 0.25, 1.12, -0.05, 0.28, 1.00, -2.25, 2.0, 36],
+  [36.70, 0.27, 1.12, -0.45, 0.28, 1.00, -2.25, 4.0, 32],
 ]);
 
-// Shot 8 (S[9]=36.29 -> 38.65): Billionaire smiles (shades on)
+// Shot 8 (S[10]=36.63 -> 38.65): Billionaire smiles
 const CAM_B8 = track([
-  [36.25, -0.24, 1.08, 0.40, -0.34, 0.94, -1.25, 0, 38],
-  [38.70, -0.28, 1.06, 0.05, -0.34, 0.95, -1.25, -2.0, 33],
+  [36.60, -0.26, 1.08, 0.75, -0.34, 0.94, -1.25, 0, 40],
+  [38.70, -0.30, 1.06, 0.25, -0.34, 0.95, -1.25, -2.0, 34],
 ]);
 
 function updateBank(t) {
@@ -124,31 +121,27 @@ function updateBank(t) {
   else if (t >= S[2] && t < S[3]) k = CAM_B3(t);
   else if (t >= S[3] && t < S[5]) k = CAM_B4(t);
   else if (t >= S[6] && t < S[7]) k = CAM_B6(t);
-  else if (t >= S[7] && t < S[9]) k = CAM_B7(t);
-  else if (t >= S[9]) k = CAM_B8(t);
+  else if (t >= S[7] && t < S[10]) k = CAM_B7(t);
+  else if (t >= S[10]) k = CAM_B8(t);
 
-  // 7-frame micro-kick impact when key slams desk
   const dtSlam = t - slamT;
   const kick = (dtSlam >= 0 && dtSlam < 0.24) ? Math.sin(dtSlam * 95) * Math.exp(-9 * dtSlam) * 0.035 : 0;
   aim(bankStage.camera, [k[0], k[1] + kick, k[2], k[3], k[4], k[5], k[6] + kick * 12, k[7]], V3(0, 0, 0));
   bankStage.frame(); bankStage.follow(0, 0, -2);
 
-  // Props visibility by beat
   const isTwoWeeks = t >= S[6];
   bank.items.days.visible = isTwoWeeks;
   bank.items.cash.visible = isTwoWeeks;
-  bank.items.feeTag.visible = t >= S[6] && t < S[7] + 0.5;
+  bank.items.feeTag.visible = t >= S[6] && t < S[7];
   bank.items.loanPaper.visible = !isTwoWeeks;
   if (isTwoWeeks) bank.items.cash.grow(clamp((t - S[6]) / 1.5));
 
-  // Key position: rises then slams onto desk at slamT!
   const keyDrop = ease(slamT - 0.2, slamT + 0.05, t);
   const keyLift = t < S[2] ? 0 : 1;
   bank.items.key.visible = t >= S[2] - 0.2 && t < S[5];
   bank.items.key.position.set(-0.08, bank.items.counter.top + 0.005 + (1 - keyDrop) * 0.42 * keyLift, -1.63);
 
-  // Characters
-  const showCool = t >= S[9];
+  const showCool = t >= S[10];
   billBank.holder.visible = !showCool;
   billCool.holder.visible = showCool;
   buddy.holder.visible = t >= S[3] && t < S[5];
@@ -158,8 +151,8 @@ function updateBank(t) {
   place(banker, 0.28, -2.25, -Math.PI / 2 - 0.28);
   place(buddy, 0.72, -2.22, -Math.PI / 2 - 0.38);
 
-  const billSay = (t >= 2.45 && t < S[1]) || t >= S[9];
-  const billExprBase = t >= S[9] ? 'grin' : (t >= S[3] && t < S[5] ? 'calm' : 'smug');
+  const billSay = (t >= 2.45 && t < S[1]) || t >= S[10];
+  const billExprBase = t >= S[10] ? 'grin' : (t >= S[3] && t < S[5] ? 'calm' : 'smug');
   const billExpr = billSay
     ? talkAt(exprAt([[0, billExprBase]], t), WORDS.filter((w) => (t < S[1] ? w.s < S[1] : w.s >= S[10])), t, { rate: 4.5 })
     : exprAt([[0, billExprBase]], t, { blink: t < S[3] || t >= S[6] });
@@ -173,10 +166,10 @@ function updateBank(t) {
     expr: billExpr,
   }), bankStage.camera);
 
-  const bankerSay = (t >= S[1] && t < S[2]) || (t >= S[7] && t < S[9]);
+  const bankerSay = (t >= S[1] && t < S[2]) || (t >= S[7] && t < S[10]);
   const bankerExprBase = (t >= S[3] && t < S[5]) ? 'grin' : (t >= S[7] ? 'worried' : (t >= S[2] ? 'shock' : 'stern'));
   const bankerExpr = bankerSay
-    ? talkAt(exprAt([[0, bankerExprBase]], t), WORDS.filter((w) => (t < S[2] ? w.s >= S[1] && w.s < S[2] : w.s >= S[7] && w.s < S[9])), t, { rate: 4.5 })
+    ? talkAt(exprAt([[0, bankerExprBase]], t), WORDS.filter((w) => (t < S[2] ? w.s >= S[1] && w.s < S[2] : w.s >= S[7] && w.s < S[10])), t, { rate: 4.5 })
     : exprAt([[0, bankerExprBase]], t);
 
   banker.pose(stand(banker, {
@@ -197,7 +190,7 @@ function updateBank(t) {
   }
 }
 
-// ================================================================== STAGE C: UNDERGROUND VAULT (Act 2 lock & Act 3 reveal)
+// ================================================================== STAGE C: UNDERGROUND VAULT
 const vaultStage = makeStage({ mood: withLook('day', 'indoor') });
 const vault = vaultSet(vaultStage.scene, {});
 const vaultCar = buildCar(CAST.cars.schemer);
@@ -207,14 +200,14 @@ const billVault = addPerson(vaultStage.scene, { ...CAST.characters.schemer, acc:
 vault.items.vipSign.userData.text.key = (t) => t >= 39.2;
 
 const CAM_V1 = track([
-  [18.0, 0.35, 1.45, 2.00, 0.25, 1.05, -2.8, 0, 52],
-  [22.6, 0.25, 1.35, 1.10, 0.25, 1.08, -2.6, 0, 46],
+  [18.0, 0.30, 1.45, 2.55, 0.15, 1.02, -2.5, 0, 50],
+  [22.6, 0.25, 1.38, 1.70, 0.15, 1.05, -2.2, 0, 45],
 ]);
 
 const CAM_V2 = track([
-  [38.5, 0.25, 1.38, 1.35, 0.15, 1.15, -3.5, 0, 52],
-  [41.5, 0.30, 1.30, 0.55, 0.10, 1.12, -3.8, 0, 49],
-  [44.0, 0.35, 1.25, 0.05, 0.08, 1.05, -4.0, 0, 46],
+  [38.5, 0.25, 1.42, 1.65, 0.15, 1.15, -3.5, 0, 52],
+  [41.5, 0.30, 1.34, 0.85, 0.10, 1.12, -3.8, 0, 48],
+  [44.0, 0.35, 1.28, 0.30, 0.08, 1.05, -4.0, 0, 44],
 ]);
 
 function updateVault(t) {
@@ -228,22 +221,22 @@ function updateVault(t) {
   guard.holder.visible = !isReveal;
 
   if (!isReveal) {
-    // Car drives into vault then door swings shut + wheel spins
+    // Car drives inside vault, door swings shut, guard stands right in front watching
     const driveU = ease(S[5], S[5] + 1.8, t);
     const cz = lerp(-1.2, -3.9, driveU);
     vaultCar.position.set(-0.2, 0, cz); vaultCar.rotation.y = 0.22;
     rollWheels(vaultCar, -driveU * 3.0);
 
     const closeU = ease(S[5] + 1.6, S[5] + 3.4, t);
-    vault.items.vaultDoor.rotation.y = lerp(1.35, 0.0, closeU);
+    vault.items.vaultDoor.rotation.y = lerp(1.45, 0.0, closeU);
     vault.items.wheel.rotation.z = closeU * Math.PI * 2.5;
 
-    place(guard, 0.85, -2.4, -Math.PI / 2 - 0.35);
+    place(guard, 0.88, -0.45, -Math.PI / 2 - 0.35);
     guard.pose(stand(guard, { x: 0, z: 0, arms: 'cross', face: V3(1, 0, 0.2), expr: exprAt([[S[5], 'stern']], t) }), vaultStage.camera);
   } else {
-    // Payoff reveal: door swings wide open showing Ferrari + $15 VIP PARKING!
-    const openU = ease(38.6, 40.0, t);
-    vault.items.vaultDoor.rotation.y = lerp(0.0, 1.55, openU);
+    // Payoff reveal: door already swinging wide open (1.05 -> 1.65 rad) showing Ferrari + $15 VIP PARKING!
+    const openU = ease(38.6, 39.6, t);
+    vault.items.vaultDoor.rotation.y = lerp(1.05, 1.65, openU);
     vault.items.wheel.rotation.z = -openU * Math.PI * 1.5;
     vaultCar.position.set(-0.25, 0, -3.9); vaultCar.rotation.y = 0.35;
 
@@ -263,7 +256,7 @@ run({
       start: 0, end: 2.45, stage: extStage, update: updateExt, grade: extStage.grade, type: 'house',
       marks: {
         'bill.head': { get: () => billExt.headWorld(), R: billExt.R, hero: true },
-        'ferrari': { get: () => ferrariExt.getWorldPosition(V3()).setY(0.8), size: 4.5, caption: false },
+        'ferrari': { get: () => ferrariExt.getWorldPosition(V3()).setY(0.8), size: 4.5, when: [0, 1.0], caption: false },
       },
     },
     // Shot 1B (2.45 -> S[1]): Inside bank lobby, billionaire asks for $5,000 loan
@@ -303,7 +296,7 @@ run({
     },
     // Shot 5 (S[5] -> S[6]): Ferrari driven into underground vault & locked tight
     {
-      start: S[5], end: S[6], stage: vaultStage, update: updateVault, grade: vaultStage.grade, type: 'wide',
+      start: S[5], end: S[6], stage: vaultStage, update: updateVault, grade: vaultStage.grade, type: 'twoshot',
       in: { type: 'dissolve', frames: 8 }, bed: 'room',
       marks: {
         'guard.head': { get: () => guard.headWorld(), R: guard.R, hero: true },
@@ -319,17 +312,17 @@ run({
         'banker.head': { get: () => banker.headWorld(), R: banker.R },
       },
     },
-    // Shot 7 (S[7] -> S[9]): Confused banker stops him
+    // Shot 7 (S[7] -> S[10]): Confused banker stops him & asks why
     {
-      start: S[7], end: S[9], stage: bankStage, update: updateBank, grade: bankStage.grade, type: 'talker',
+      start: S[7], end: S[10], stage: bankStage, update: updateBank, grade: bankStage.grade, type: 'talker',
       dof: { cInf: 12, focus: 'banker.head' }, bed: 'room',
       marks: {
         'banker.head': { get: () => banker.headWorld(), R: banker.R, hero: true },
       },
     },
-    // Shot 8 (S[9] -> 38.65): Billionaire smiles
+    // Shot 8 (S[10] -> 38.65): Billionaire smiles
     {
-      start: S[9], end: 38.65, stage: bankStage, update: updateBank, grade: bankStage.grade, type: 'talker',
+      start: S[10], end: 38.65, stage: bankStage, update: updateBank, grade: bankStage.grade, type: 'talker',
       in: { type: 'dissolve', frames: 7 }, dof: { cInf: 12, focus: 'bill.head' }, bed: 'room',
       marks: {
         'bill.head': { get: () => billCool.headWorld(), R: billCool.R, hero: true },
@@ -337,7 +330,7 @@ run({
     },
     // Shot 9 (38.65 -> DUR): Vault opens — "$15 VIP PARKING" punchline reveal
     {
-      start: 38.65, end: DUR, stage: vaultStage, update: updateVault, grade: vaultStage.grade, type: 'wide',
+      start: 38.65, end: DUR, stage: vaultStage, update: updateVault, grade: vaultStage.grade, type: 'twoshot',
       in: { type: 'dissolve', frames: 8, slow: true }, bed: 'room',
       marks: {
         'bill.head': { get: () => billVault.headWorld(), R: billVault.R, hero: true },

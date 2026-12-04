@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Cache Engine, Playwright & Python deps
+      - name: Cache Engine & Playwright
         id: cache-deps
         uses: actions/cache@v4
         with:
@@ -40,18 +40,21 @@ jobs:
             engine/node_modules
             kit/node_modules
             ~/.cache/ms-playwright
-          key: 3d-studio-deps-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
+          key: 3d-studio-deps-v2-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
 
-      - name: Install Engine, Playwright Chromium & Python deps
+      - name: Install System & Studio Deps
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg \
+            libgl1 libegl1 libgles2 libgl1-mesa-dri \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libx11-xcb1 libxtst6 libxi6 \
+            libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libasound2
           if [ "${{ steps.cache-deps.outputs.cache-hit }}" != "true" ]; then
             (cd engine && npm ci --silent --no-audit --no-fund)
-            (cd kit && npm install --silent --no-audit --no-fund)
-            npx --prefix kit playwright install chromium
+            (cd kit && npm install --silent --no-audit --no-fund && npx --yes playwright install chromium)
           fi
-          sudo npx --prefix kit playwright install-deps chromium
           python3 -m pip install -q numpy scipy pillow
 
       - name: Run Geometry, Rig & Framing Checks
@@ -104,22 +107,28 @@ jobs:
           node-version: '22'
 
       - name: Cache Engine & Playwright
+        id: cache-deps
         uses: actions/cache@v4
         with:
           path: |
             engine/node_modules
             kit/node_modules
             ~/.cache/ms-playwright
-          key: 3d-studio-deps-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
+          key: 3d-studio-deps-v2-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
 
-      - name: Install Engine & Playwright Chromium
+      - name: Install System & Studio Deps
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          (cd engine && npm ci --silent --no-audit --no-fund)
-          (cd kit && npm install --silent --no-audit --no-fund)
-          npx --prefix kit playwright install chromium
-          sudo npx --prefix kit playwright install-deps chromium
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg \
+            libgl1 libegl1 libgles2 libgl1-mesa-dri \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libx11-xcb1 libxtst6 libxi6 \
+            libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libasound2
+          if [ "${{ steps.cache-deps.outputs.cache-hit }}" != "true" ]; then
+            (cd engine && npm ci --silent --no-audit --no-fund)
+            (cd kit && npm install --silent --no-audit --no-fund && npx --yes playwright install chromium)
+          fi
 
       - name: Render 5-Second Frame Demo
         env:
@@ -155,22 +164,28 @@ jobs:
           node-version: '22'
 
       - name: Cache Engine & Playwright
+        id: cache-deps
         uses: actions/cache@v4
         with:
           path: |
             engine/node_modules
             kit/node_modules
             ~/.cache/ms-playwright
-          key: 3d-studio-deps-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
+          key: 3d-studio-deps-v2-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
 
-      - name: Install Engine & Playwright Chromium
+      - name: Install System & Studio Deps
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          (cd engine && npm ci --silent --no-audit --no-fund)
-          (cd kit && npm install --silent --no-audit --no-fund)
-          npx --prefix kit playwright install chromium
-          sudo npx --prefix kit playwright install-deps chromium
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg \
+            libgl1 libegl1 libgles2 libgl1-mesa-dri \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libx11-xcb1 libxtst6 libxi6 \
+            libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libasound2
+          if [ "${{ steps.cache-deps.outputs.cache-hit }}" != "true" ]; then
+            (cd engine && npm ci --silent --no-audit --no-fund)
+            (cd kit && npm install --silent --no-audit --no-fund && npx --yes playwright install chromium)
+          fi
 
       - name: Render Chunk ${{ matrix.chunk }}
         env:
@@ -214,22 +229,28 @@ jobs:
           python-version: '3.12'
 
       - name: Cache Engine & Playwright
+        id: cache-deps
         uses: actions/cache@v4
         with:
           path: |
             engine/node_modules
             kit/node_modules
             ~/.cache/ms-playwright
-          key: 3d-studio-deps-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
+          key: 3d-studio-deps-v2-${{ runner.os }}-${{ hashFiles('engine/package-lock.json', 'kit/package.json') }}
 
-      - name: Install Engine, Playwright & Python Audio/QA deps
+      - name: Install System & Studio Deps
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          (cd engine && npm ci --silent --no-audit --no-fund)
-          (cd kit && npm install --silent --no-audit --no-fund)
-          npx --prefix kit playwright install chromium
-          sudo npx --prefix kit playwright install-deps chromium
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg \
+            libgl1 libegl1 libgles2 libgl1-mesa-dri \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libx11-xcb1 libxtst6 libxi6 \
+            libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libasound2
+          if [ "${{ steps.cache-deps.outputs.cache-hit }}" != "true" ]; then
+            (cd engine && npm ci --silent --no-audit --no-fund)
+            (cd kit && npm install --silent --no-audit --no-fund && npx --yes playwright install chromium)
+          fi
           python3 -m pip install -q numpy scipy pillow
 
       - uses: actions/download-artifact@v4

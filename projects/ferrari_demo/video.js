@@ -37,8 +37,8 @@ const billExt = addPerson(extStage.scene, CAST.characters.schemer);
 
 // Push smoothly from the red Ferrari toward New York Bank entrance
 const CAM_EXT = track([
-  [0.00, 3.80, 1.38, -0.45, -0.25, 0.92, -5.85, 0, 44],
-  [2.50, 1.55, 1.48, -4.60, 0.10, 1.25, -9.20, 0, 40],
+  [0.00, 2.40, 1.38, -0.20, -0.15, 1.05, -7.80, 0, 48],
+  [2.50, 1.20, 1.48, -3.60, 0.05, 1.25, -9.50, 0, 44],
 ]);
 
 function updateExt(t) {
@@ -53,7 +53,7 @@ function updateExt(t) {
 
   // Billionaire walks up the bank steps toward the entrance
   const walkU = clamp(t / 2.45);
-  const bx = lerp(0.95, 0.05, walkU), bz = lerp(-7.8, -10.1, walkU);
+  const bx = lerp(0.65, 0.02, walkU), bz = lerp(-7.8, -9.8, walkU);
   place(billExt, bx, bz, -Math.PI * 0.65, lerp(0.12, 0.22, walkU));
   billExt.pose(stand(billExt, {
     x: 0, z: 0, arms: 'hips', walk: t * 6.5,
@@ -75,47 +75,47 @@ bank.items.feeTag.userData.text.key = (t) => t >= S[6] && t < S[7];
 
 // Shot 1B (2.45 -> S[1]=6.43): Billionaire walks to counter asking for $5,000
 const CAM_B1 = track([
-  [2.45, -0.35, 1.36, 1.35, -0.05, 0.98, -1.85, 0, 46],
-  [6.45, -0.25, 1.24, 0.60, -0.05, 0.96, -1.85, 0, 41],
+  [2.45, -0.15, 1.24, 1.50, -0.05, 0.96, -1.75, 0, 48],
+  [6.45, -0.12, 1.18, 0.75, -0.05, 0.94, -1.75, 0, 42],
 ]);
 
 // Shot 2 (S[1]=6.43 -> S[2]=8.34): Banker says they need collateral
 const CAM_B2 = track([
-  [6.40, -0.20, 1.18, -0.15, 0.35, 1.02, -2.35, 0, 36],
-  [8.40, -0.05, 1.16, -0.45, 0.35, 1.02, -2.35, 0, 33],
+  [6.40, 0.20, 1.12, -0.35, 0.28, 1.00, -2.25, 0, 38],
+  [8.40, 0.24, 1.10, -0.75, 0.28, 1.00, -2.25, 0, 33],
 ]);
 
 // Shot 3 (S[2]=8.34 -> S[3]=13.64): Billionaire slams Ferrari keys onto desk!
 const slamT = WT('slams', S[2]);
 const CAM_B3 = track([
-  [8.30, -0.55, 1.24, 0.45, -0.05, 0.85, -1.65, 0, 44],
-  [10.20, -0.35, 1.14, -0.15, -0.05, 0.78, -1.65, 0, 38],
-  [13.70, -0.25, 1.10, -0.42, -0.05, 0.78, -1.65, 0, 35],
+  [8.30, -0.25, 1.20, 1.30, -0.05, 0.88, -1.75, 0, 47],
+  [10.20, -0.18, 1.14, 0.70, -0.05, 0.82, -1.75, 0, 42],
+  [13.70, -0.12, 1.10, 0.30, -0.05, 0.82, -1.75, 0, 38],
 ]);
 
 // Shot 4 (S[3]=13.64 -> S[5]=18.12): Bankers laugh, billionaire deadpan
 const CAM_B4 = track([
-  [13.60, -0.45, 1.20, -0.05, 0.48, 0.98, -2.30, 0, 40],
-  [18.20, -0.25, 1.18, -0.55, 0.52, 0.98, -2.30, 0, 36],
+  [13.60, 0.35, 1.18, 0.55, 0.45, 0.98, -2.25, 0, 44],
+  [18.20, 0.40, 1.15, -0.15, 0.48, 0.98, -2.25, 0, 39],
 ]);
 
 // Shot 6 (S[6]=22.56 -> S[7]=29.08): Two weeks later — pays $5,000 + $15 interest
 const CAM_B6 = track([
-  [22.50, -0.40, 1.24, 0.45, -0.15, 0.86, -1.75, 0, 43],
-  [29.15, -0.25, 1.16, -0.28, -0.10, 0.82, -1.75, 0, 38],
+  [22.50, -0.15, 1.24, 1.45, -0.05, 0.88, -1.75, 0, 48],
+  [29.15, -0.10, 1.16, 0.65, -0.05, 0.84, -1.75, 0, 42],
 ]);
 
 // Shot 7 (S[7]=29.08 -> S[9]=36.29): Confused banker stops him
 const CAM_B7 = track([
-  [29.05, -0.18, 1.16, -0.15, 0.35, 1.00, -2.35, 0, 35],
-  [33.80, -0.05, 1.15, -0.48, 0.36, 1.00, -2.35, 2.5, 32],
-  [36.35, 0.02, 1.15, -0.68, 0.36, 1.00, -2.35, 4.0, 30],
+  [29.05, 0.20, 1.12, -0.35, 0.28, 1.00, -2.25, 0, 38],
+  [33.80, 0.24, 1.10, -0.70, 0.28, 1.00, -2.25, 2.5, 34],
+  [36.35, 0.26, 1.10, -0.95, 0.28, 1.00, -2.25, 4.0, 31],
 ]);
 
 // Shot 8 (S[9]=36.29 -> 38.65): Billionaire smiles (shades on)
 const CAM_B8 = track([
-  [36.25, -0.15, 1.14, -0.45, -0.50, 0.94, -1.18, 0, 34],
-  [38.70, -0.25, 1.12, -0.75, -0.50, 0.95, -1.18, -2.0, 30],
+  [36.25, -0.24, 1.08, 0.40, -0.34, 0.94, -1.25, 0, 38],
+  [38.70, -0.28, 1.06, 0.05, -0.34, 0.95, -1.25, -2.0, 33],
 ]);
 
 function updateBank(t) {
@@ -154,9 +154,9 @@ function updateBank(t) {
   buddy.holder.visible = t >= S[3] && t < S[5];
 
   const actBill = showCool ? billCool : billBank;
-  place(actBill, -0.58, -1.12, -Math.PI / 2 + 0.28);
-  place(banker, 0.38, -2.35, -Math.PI / 2 - 0.28);
-  place(buddy, 0.98, -2.30, -Math.PI / 2 - 0.42);
+  place(actBill, -0.34, -1.25, -Math.PI / 2 + 0.28);
+  place(banker, 0.28, -2.25, -Math.PI / 2 - 0.28);
+  place(buddy, 0.72, -2.22, -Math.PI / 2 - 0.38);
 
   const billSay = (t >= 2.45 && t < S[1]) || t >= S[9];
   const billExprBase = t >= S[9] ? 'grin' : (t >= S[3] && t < S[5] ? 'calm' : 'smug');
@@ -207,14 +207,14 @@ const billVault = addPerson(vaultStage.scene, { ...CAST.characters.schemer, acc:
 vault.items.vipSign.userData.text.key = (t) => t >= 39.2;
 
 const CAM_V1 = track([
-  [18.0, 0.25, 1.45, 1.20, 0, 1.05, -2.5, 0, 48],
-  [22.6, 0.05, 1.32, 0.20, 0, 1.15, -1.4, 0, 40],
+  [18.0, 0.35, 1.45, 2.00, 0.25, 1.05, -2.8, 0, 52],
+  [22.6, 0.25, 1.35, 1.10, 0.25, 1.08, -2.6, 0, 46],
 ]);
 
 const CAM_V2 = track([
-  [38.5, 0.20, 1.32, 0.55, 0, 1.10, -3.2, 0, 46],
-  [41.5, 0.55, 1.25, -0.65, -0.1, 1.05, -3.8, 0, 42],
-  [44.0, 0.95, 1.20, -1.20, -0.15, 0.95, -4.0, 0, 38],
+  [38.5, 0.25, 1.38, 1.35, 0.15, 1.15, -3.5, 0, 52],
+  [41.5, 0.30, 1.30, 0.55, 0.10, 1.12, -3.8, 0, 49],
+  [44.0, 0.35, 1.25, 0.05, 0.08, 1.05, -4.0, 0, 46],
 ]);
 
 function updateVault(t) {
@@ -231,23 +231,23 @@ function updateVault(t) {
     // Car drives into vault then door swings shut + wheel spins
     const driveU = ease(S[5], S[5] + 1.8, t);
     const cz = lerp(-1.2, -3.9, driveU);
-    vaultCar.position.set(0, 0, cz); vaultCar.rotation.y = 0.22;
+    vaultCar.position.set(-0.2, 0, cz); vaultCar.rotation.y = 0.22;
     rollWheels(vaultCar, -driveU * 3.0);
 
     const closeU = ease(S[5] + 1.6, S[5] + 3.4, t);
     vault.items.vaultDoor.rotation.y = lerp(1.35, 0.0, closeU);
     vault.items.wheel.rotation.z = closeU * Math.PI * 2.5;
 
-    place(guard, 1.85, -0.4, -Math.PI / 2 - 0.35);
+    place(guard, 0.85, -2.4, -Math.PI / 2 - 0.35);
     guard.pose(stand(guard, { x: 0, z: 0, arms: 'cross', face: V3(1, 0, 0.2), expr: exprAt([[S[5], 'stern']], t) }), vaultStage.camera);
   } else {
     // Payoff reveal: door swings wide open showing Ferrari + $15 VIP PARKING!
     const openU = ease(38.6, 40.0, t);
     vault.items.vaultDoor.rotation.y = lerp(0.0, 1.55, openU);
     vault.items.wheel.rotation.z = -openU * Math.PI * 1.5;
-    vaultCar.position.set(-0.2, 0, -3.8); vaultCar.rotation.y = 0.35;
+    vaultCar.position.set(-0.25, 0, -3.9); vaultCar.rotation.y = 0.35;
 
-    place(billVault, 1.15, -3.2, -Math.PI / 2 - 0.45);
+    place(billVault, 0.72, -3.1, -Math.PI / 2 - 0.45);
     billVault.pose(stand(billVault, {
       x: 0, z: 0, arms: 'hips', face: V3(1, 0, 0.25),
       expr: talkAt(exprAt([[38.5, 'grin']], t), WORDS.filter((w) => w.s >= 38.8), t, { rate: 4.5 }),

@@ -46,9 +46,11 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          (cd engine && npm ci --silent --no-audit --no-fund)
-          (cd kit && npm install --silent --no-audit --no-fund)
-          npx --prefix kit playwright install chromium
+          if [ "${{ steps.cache-deps.outputs.cache-hit }}" != "true" ]; then
+            (cd engine && npm ci --silent --no-audit --no-fund)
+            (cd kit && npm install --silent --no-audit --no-fund)
+            npx --prefix kit playwright install chromium
+          fi
           sudo npx --prefix kit playwright install-deps chromium
           python3 -m pip install -q numpy scipy pillow
 
@@ -66,7 +68,7 @@ jobs:
           cat check_out.txt
           set -e
           if [ "$RC" -ne 0 ]; then
-            if grep -qE "FAIL rules: voice-pace x1$" check_out.txt; then
+            if grep -qE "^FAIL rules: voice-pace x1$" check_out.txt; then
               echo "Only voice-pace flagged (expected for user-provided 43.8s Killian audio); continuing."
             else
               echo "Non-pace check FAIL detected!"

@@ -96,14 +96,14 @@ const bank = bankLobbySet(bankStage.scene, { cast: castSpecs });
 const A = person(bankStage.scene, CAST.characters.schemer);
 const B = person(bankStage.scene, CAST.characters.agent);
 const poseBank = () => {
-  place(A, -0.58, -1.12, -Math.PI / 2 + 0.28);
+  place(A, -0.34, -1.25, -Math.PI / 2 + 0.28);
   A.pose(stand(A, { x: 0, z: 0, arms: 'hips', face: V3(1, 0, 0.2), expr: 'smug' }), bankStage.camera);
-  place(B, 0.42, -2.35, -Math.PI / 2 - 0.25);
+  place(B, 0.28, -2.25, -Math.PI / 2 - 0.25);
   B.pose(stand(B, { x: 0, z: 0, arms: 'cross', face: V3(1, 0, -0.25), expr: 'stern' }), bankStage.camera);
 };
-card(bankStage, () => { aimCam(bankStage, V3(-0.15, 1.32, 1.35), V3(0, 1.05, -2.1), 50); bankStage.follow(0, 0, -2); poseBank(); },
+card(bankStage, () => { aimCam(bankStage, V3(-0.10, 1.32, 1.55), V3(0, 1.05, -2.0), 50); bankStage.follow(0, 0, -2); poseBank(); },
   'BANK LOBBY · WIDE', { dof: null, marks: { lead: { get: () => A.headWorld(), R: A.R, caption: false } } });
-card(bankStage, () => { aimCam(bankStage, V3(-0.35, 1.02, 0.25), V3(-0.1, 0.85, -1.75), 40); bankStage.follow(0, 0, -2); poseBank(); },
+card(bankStage, () => { aimCam(bankStage, V3(-0.22, 1.08, 0.85), V3(-0.18, 0.92, -1.65), 42); bankStage.follow(0, 0, -2); poseBank(); },
   'BANK LOBBY · MEDIUM (BLUR 10)', { dof: { cInf: 10, focus: 'lead' }, marks: { lead: { get: () => A.headWorld(), R: A.R, caption: false } } });
 card(bankStage, () => {
   const k = bank.items.key.getWorldPosition(V3());
@@ -119,13 +119,13 @@ const vaultStage = makeStage({ mood: withLook('day', 'indoor') });
 const vault = vaultSet(vaultStage.scene, {});
 const guard = person(vaultStage.scene, CAST.characters.officer);
 const vCar = buildCar(CAST.cars.schemer);
-vCar.position.set(0, 0, -3.7); vCar.rotation.y = 0.28; vCar.add(blobShadow(5.4, 2.7));
+vCar.position.set(-0.2, 0, -3.9); vCar.rotation.y = 0.28; vCar.add(blobShadow(5.4, 2.7));
 vaultStage.scene.add(vCar);
-vault.items.vaultDoor.rotation.y = 1.15;
+vault.items.vaultDoor.rotation.y = 1.25;
 card(vaultStage, () => {
-  aimCam(vaultStage, V3(0.4, 1.45, 0.9), V3(0, 0.9, -3.7), 50);
+  aimCam(vaultStage, V3(0.35, 1.45, 1.55), V3(0.15, 1.0, -3.4), 50);
   vaultStage.follow(0, 0, -3);
-  place(guard, 1.85, -0.5, -Math.PI / 2 - 0.45);
+  place(guard, 0.85, -2.4, -Math.PI / 2 - 0.35);
   guard.pose(stand(guard, { x: 0, z: 0, arms: 'hips', face: V3(1, 0, 0.2), expr: 'stern' }), vaultStage.camera);
 }, 'VAULT · WIDE + FERRARI', { marks: { guard: { get: () => guard.headWorld(), R: guard.R, caption: false } } });
 
@@ -133,16 +133,16 @@ card(vaultStage, () => {
 const extStage = makeStage({ mood: withLook('day', 'outdoor') });
 bankExteriorSet(extStage.scene);
 const extCar = buildCar(CAST.cars.schemer);
-extCar.position.set(-0.3, 0, -5.55); extCar.add(blobShadow(5.4, 2.7));
+extCar.position.set(-0.35, 0, -5.55); extCar.add(blobShadow(5.4, 2.7));
 extStage.scene.add(extCar);
 const extLead = person(extStage.scene, CAST.characters.schemer);
 card(extStage, () => {
-  aimCam(extStage, V3(3.9, 1.38, -0.6), V3(-0.3, 1.05, -7.2), 42);
+  aimCam(extStage, V3(3.4, 1.48, 1.4), V3(-0.15, 1.35, -7.8), 48);
   extStage.follow(0, 0, -6);
-  place(extLead, 1.1, -8.35, -Math.PI / 2 - 0.35, 0.12);
+  place(extLead, 0.85, -8.35, -Math.PI / 2 - 0.35, 0.12);
   extLead.pose(stand(extLead, { x: 0, z: 0, arms: 'down', face: V3(1, 0, 0.15), expr: 'smug' }), extStage.camera);
 }, 'EXTERIOR · NEW YORK BANK & FERRARI', {
-  marks: { car: { get: () => V3(-0.3, 0.8, -5.55), size: 4.5, caption: false } },
+  marks: { car: { get: () => V3(-0.35, 0.8, -5.55), size: 4.5, caption: false } },
 });
 
 // Labels overlay
